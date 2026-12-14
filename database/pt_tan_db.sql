@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS pt_tan_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE pt_tan_db;
+CREATE TABLE IF NOT EXISTS admins (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(60) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL, name VARCHAR(120) NOT NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS inquiries (id INT AUTO_INCREMENT PRIMARY KEY, inquiry_type ENUM('partnership','quotation','general') NOT NULL DEFAULT 'general', name VARCHAR(150) NOT NULL, company VARCHAR(180) NOT NULL, email VARCHAR(180) NOT NULL, phone VARCHAR(50) NOT NULL, message TEXT, status ENUM('baru','diproses','selesai') NOT NULL DEFAULT 'baru', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS quotations (id INT AUTO_INCREMENT PRIMARY KEY, quotation_no VARCHAR(80) NOT NULL UNIQUE, customer_name VARCHAR(180) NOT NULL, quotation_date DATE NOT NULL, dpp DECIMAL(18,2) NOT NULL DEFAULT 0, vat_rate DECIMAL(6,3) NOT NULL DEFAULT 0, vat_amount DECIMAL(18,2) NOT NULL DEFAULT 0, grand_total DECIMAL(18,2) NOT NULL DEFAULT 0, status VARCHAR(30) NOT NULL DEFAULT 'draft', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS invoices (id INT AUTO_INCREMENT PRIMARY KEY, invoice_no VARCHAR(80) NOT NULL UNIQUE, customer_name VARCHAR(180) NOT NULL, invoice_date DATE NOT NULL, due_date DATE NULL, dpp DECIMAL(18,2) NOT NULL DEFAULT 0, vat_rate DECIMAL(6,3) NOT NULL DEFAULT 0, vat_amount DECIMAL(18,2) NOT NULL DEFAULT 0, grand_total DECIMAL(18,2) NOT NULL DEFAULT 0, payment_status ENUM('belum_bayar','sebagian','lunas','jatuh_tempo') NOT NULL DEFAULT 'belum_bayar', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS settings (id INT AUTO_INCREMENT PRIMARY KEY, setting_key VARCHAR(100) NOT NULL UNIQUE, setting_value TEXT);
+INSERT IGNORE INTO settings(setting_key,setting_value) VALUES ('company_name','PT. TRANS ANUGRAH NUSANTARA'),('pkp_status','PKP'),('vat_rate','11'),('vat_note','Tarif dan DPP PPN wajib diverifikasi sesuai ketentuan berlaku sebelum penerbitan dokumen.');
+-- Buat hash password admin menggunakan perintah PHP: echo password_hash('GantiPasswordKuat!', PASSWORD_DEFAULT);
+-- Masukkan hash hasil perintah di bawah ini setelah impor:
+-- INSERT INTO admins(username,password_hash,name) VALUES ('admin','HASH_PASSWORD_DI_SINI','Administrator PT TAN');

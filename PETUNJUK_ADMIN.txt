@@ -1,0 +1,17 @@
+PETUNJUK AKTIVASI DASHBOARD ADMIN PT TAN
+1. Backup folder pt_tan_website.
+2. Ekstrak ZIP ini.
+3. Salin isi folder pt_tan_website ke C:\xampp\htdocs\pt_tan_website dan pilih merge/replace.
+4. Pastikan database pt_tan_db tetap ada. Jangan import ulang SQL hanya untuk mengaktifkan admin.
+5. Buka satu kali: http://localhost/pt_tan_website/setup_admin.php
+6. Buat nama, username, dan password admin sendiri. Password minimal 12 karakter. Jangan kirim password ke siapa pun.
+7. Setelah berhasil dibuat, hapus file setup_admin.php dari folder website.
+8. Login: http://localhost/pt_tan_website/admin/login.php
+9. Dashboard: http://localhost/pt_tan_website/admin/index.php
+
+Catatan kompatibilitas:
+- Paket dibuat untuk struktur website yang diunggah: tabel admins, inquiries, quotations (opsional), dan status lowercase 'baru','diproses','selesai'.
+- Bila tabel quotations belum ada, dashboard tetap berjalan dan menampilkan jumlah penawaran 0.
+- Chart.js dan grafik membutuhkan internet saat dashboard dibuka.
+- Pembuatan akun hanya aktif bila tabel admins masih kosong. Jika sudah ada akun, halaman setup mengunci diri.
+- Akun dibuat dengan password_hash PHP; password tidak disimpan sebagai teks biasa.

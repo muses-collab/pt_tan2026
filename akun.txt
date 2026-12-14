@@ -1,0 +1,9 @@
+usernmae : adminptan
+pass : gugun
+
+
+
+
+php -r "echo password_hash('gugun', PASSWORD_DEFAULT);"
+
+$2y$10$Fjtsn89OfuPkf6xPPK3UmevCSwTrg.QuOPtOCq2X5QxWHpDlwDHuW
